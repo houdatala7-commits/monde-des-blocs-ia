@@ -3,12 +3,7 @@ Fil rouge - Le monde des blocs
 Unité YSINL5D2 : Aide à la décision et intelligence artificielle
 Université de Caen Normandie - L3 Informatique
 Année universitaire 2026-2027
-Encadré par : M. Grégory Bonnet
 ========================================
-
-MEMBRES DU GROUPE:
-- TALAMALEK Nour El Houda - 22409404
-- MOALI Amayas - 22412456
 
 CONTENU DE L'ARCHIVE
 --------------------
