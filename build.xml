@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="blocksworld" default="compile" basedir=".">
+
+    <!-- Dossiers -->
+    <property name="src.dir" value="src"/>
+    <property name="build.dir" value="build"/>
+    <property name="lib.dir" value="lib"/>
+    <property name="doc.dir" value="doc"/>
+
+    <!-- Classpath : classes compilées + jars de lib/ -->
+    <path id="classpath">
+        <pathelement location="${build.dir}"/>
+        <fileset dir="${lib.dir}" includes="*.jar"/>
+    </path>
+
+    <!-- ant compile : compile tout -->
+    <target name="compile" description="Compile toutes les sources">
+        <mkdir dir="${build.dir}"/>
+        <javac srcdir="${src.dir}" destdir="${build.dir}" encoding="UTF-8"
+               includeantruntime="false" debug="true">
+            <classpath refid="classpath"/>
+        </javac>
+    </target>
+
+    <!-- ant run : lance la fenêtre d'accueil -->
+    <target name="run" depends="compile" description="Lance blocksworld.BWHome">
+        <java classname="blocksworld.BWHome" fork="true" failonerror="true">
+            <classpath refid="classpath"/>
+        </java>
+    </target>
+
+    <!-- ant demo : lance les trois démos en console, l'une après l'autre -->
+    <target name="demo" depends="compile"
+            description="Lance PlanningDemo, puis CSPDemo, puis DMiningDemo">
+        <echo message="===== PlanningDemo ====="/>
+        <java classname="blocksworld.PlanningDemo" fork="true" failonerror="true">
+            <classpath refid="classpath"/>
+        </java>
+        <echo message="===== CSPDemo ====="/>
+        <java classname="blocksworld.CSPDemo" fork="true" failonerror="true">
+            <classpath refid="classpath"/>
+        </java>
+        <echo message="===== DMiningDemo ====="/>
+        <java classname="blocksworld.DMiningDemo" fork="true" failonerror="true">
+            <classpath refid="classpath"/>
+        </java>
+    </target>
+
+    <!-- ant clean : supprime build/ -->
+    <target name="clean" description="Supprime le dossier build">
+        <delete dir="${build.dir}"/>
+    </target>
+    <!-- ant doc : génère la documentation Javadoc dans doc/ -->
+    <target name="doc" depends="compile" description="Génère la documentation Javadoc">
+        <mkdir dir="${doc.dir}"/>
+        <javadoc destdir="${doc.dir}"
+                sourcepath="${src.dir}"
+                packagenames="blocksworld,cp,datamining,modelling,planning"
+                encoding="UTF-8" docencoding="UTF-8" charset="UTF-8"
+                author="true" private="true"
+                windowtitle="Le monde des blocs">
+            <classpath refid="classpath"/>
+        </javadoc>
+    </target>
+
+</project>
